@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Liệt kê app đã cài trên máy (bắt buộc trên Android 11+ để thấy đủ danh sách) -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+
+    <!-- Dọn tiến trình nền của các app không được chọn, giải phóng RAM trước khi vào game -->
+    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
+
+    <!-- Bật chế độ Không làm phiền khi đang Boost / chơi game -->
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+
+    <!-- Đổi độ sáng / cài đặt hệ thống cho phép ghi -->
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+
+    <!-- Giữ sáng màn hình trong phiên Boost -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- Phản hồi rung khi chạm (test độ nhạy, phản hồi xúc giác) -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- Service chạy nền để duy trì chế độ Boost khi đang chơi -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <!-- Xin bỏ qua tối ưu pin để Boost không bị hệ thống tắt giữa chừng -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <!-- Xem app nào đang chạy ở foreground để tự tắt Boost khi thoát game -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+
+    <!-- Hiện thông báo phiên Boost đang chạy (bắt buộc xin runtime từ Android 13) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:name=".BoosterApp"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.TouchBoostPro"
+        android:supportsRtl="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.TouchBoostPro.Splash"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".boost.BoostService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="game_performance_monitoring" />
+        </service>
+
+    </application>
+</manifest>
